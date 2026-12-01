@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow" data-podglad>
+<title>Zarządzanie flotą pojazdów: platforma i zespół | Moventis</title>
+<meta name="description" content="Moventis to platforma i zespół do zarządzania flotą pojazdów: koszty, dokumenty, incydenty, kilometrówka, GPS i karty paliwowe w jednym miejscu oraz jeden punkt kontaktu dla managera i kierowców.">
+<link rel="canonical" href="https://moventis.pl/">
+<meta name="theme-color" content="#e61b3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" media="(orientation:portrait) and (max-width:900px)" imagesrcset="img/hero-m-700.webp 700w, img/hero-m-1000.webp 1000w, img/hero-m-1320.webp 1320w" imagesizes="(max-aspect-ratio:1/2) 230vw, 140vw" fetchpriority="high">
+<link rel="preload" as="image" media="not all and (orientation:portrait) and (max-width:900px)" imagesrcset="img/hero-720.webp 720w, img/hero-1080.webp 1080w, img/hero-1600.webp 1600w, img/hero-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin-400-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2013-201E,U+2026}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2013-201E,U+2026}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2013-201E,U+2026}
+@font-face{font-family:'Figtree';src:url(fonts/figtree-latin-ext-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0100-024F}
+:root{--red:#e61b3a;--red2:#bf1e2e;--red3:#84161c;--ink:#17171a;--mut:#4d4f57;--gray:#f2f3f5;--line:#dfe1e6;--dark:#141417;--w:1240px;--slant:22deg}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,50px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* znak z logo: pochylony pas z punktem na trasie */
+.pas{display:inline-block;flex:none;width:12px;height:30px;border-radius:7px;background:linear-gradient(110deg,var(--red2) 50%,var(--red) 50%);transform:skewX(calc(var(--slant)*-1));position:relative}
+.pas::after{content:"";position:absolute;left:3px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--red3)}
+.pas.dol::after{top:auto;bottom:4px}
+/* przycisk pochylony jak pasy w logo */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 34px;background:var(--red);color:#fff;font:800 17px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--red2)}
+.btn.ciemny{background:var(--ink)}
+.btn.ciemny:hover{background:#000}
+/* nagłówek */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;max-width:1440px}
+.logo{display:block;width:172px;height:33px;position:relative}
+.logo img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .2s}
+.logo .lc{opacity:0}
+.hd.on{background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd.on .lj{opacity:0}.hd.on .lc{opacity:1}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--red)}
+.hd.on .nav a{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 24px;font-size:15px;color:#fff!important;border:0}
+.burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:10px;gap:6px;flex-direction:column;justify-content:center}
+.burger i{display:block;height:3px;border-radius:2px;background:#fff;transform:skewX(-22deg)}
+.burger i:nth-child(2){width:70%}
+.hd.on .burger i{background:var(--ink)}
+.mnav{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;padding:18px 24px 30px;transform:translateX(100%);transition:transform .3s;visibility:hidden}
+.mnav.open{transform:none;visibility:visible}
+.mnav .top{display:flex;justify-content:space-between;align-items:center;height:40px}
+.mnav .top img{width:160px}
+.mclose{width:46px;height:46px;border:0;background:none;font-size:34px;line-height:1;cursor:pointer;color:var(--ink)}
+.mnav nav{display:flex;flex-direction:column;margin-top:28px}
+.mnav nav a{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:22px;font-weight:800;text-decoration:none}
+.mnav .btn{margin-top:28px}
+.mnav .tel{margin-top:16px;font-size:17px;color:var(--mut)}
+/* pierwszy ekran */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#1c1410;overflow:hidden}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:52% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,10,.78) 0%,rgba(12,10,10,.55) 40%,rgba(12,10,10,0) 72%),linear-gradient(0deg,rgba(12,10,10,.6),rgba(12,10,10,0) 40%)}
+.hero-txt{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:130px 24px 64px}
+.hero h1{font-size:clamp(36px,5.2vw,78px);max-width:13.5em}
+.hero h1 span{display:block;font-weight:500;font-size:.44em;line-height:1.3;letter-spacing:0;margin-top:.55em;max-width:30em;color:#f1e9e6}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
+.hero-cta .tel{font-size:17px;color:#fff;text-decoration:none;font-weight:500}
+.hero-cta .tel b{font-weight:800}
+.hero-pasy{position:absolute;z-index:2;right:6%;bottom:0;display:flex;gap:18px;opacity:.95}
+.hero-pasy i{width:38px;height:150px;border-radius:20px 20px 0 0;background:linear-gradient(110deg,var(--red2) 50%,var(--red) 50%);transform:skewX(-22deg);transform-origin:bottom}
+.hero-pasy i:nth-child(2){height:210px}.hero-pasy i:nth-child(3){height:120px}
+/* trzy pasy: manager, kierowca, wsparcie */
+.pasy{padding:110px 0 120px;overflow:hidden}
+.pasy-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:56px}
+.pasy-head p{color:var(--mut);font-size:19px}
+.tory{display:flex;height:580px;margin:0}
+.tor{position:relative;flex:1;margin:0 -30px;clip-path:polygon(120px 0,100% 0,calc(100% - 120px) 100%,0 100%);color:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 130px 44px}
+.tor:first-child{clip-path:polygon(0 0,100% 0,calc(100% - 120px) 100%,0 100%);padding-left:60px;margin-left:0}
+.tor:last-child{clip-path:polygon(120px 0,100% 0,100% 100%,0 100%);padding-right:60px;margin-right:0}
+.tor img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tor:hover img{transform:scale(1.04)}
+.tor::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(14,12,14,.92) 0%,rgba(14,12,14,.7) 35%,rgba(14,12,14,.1) 75%)}
+.tor.czerwony{background:linear-gradient(112deg,var(--red2) 50%,var(--red) 50%)}
+.tor.czerwony::before{display:none}
+.tor .pin{position:absolute!important;z-index:1;top:56px;right:150px;width:120px;height:120px;border-radius:50%;background:#fff}
+.tor>*{position:relative;z-index:2;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.tor.czerwony>*{text-shadow:none}
+.tor h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:12px}
+.tor p{font-size:16.5px;color:#f3eeee;max-width:30em}
+.tor .dalej{margin-top:20px;font-weight:800;display:inline-flex;align-items:center;gap:10px}
+.tor .dalej::after{content:"";width:28px;height:2px;background:currentColor;transition:width .25s}
+.tor:hover .dalej::after{width:44px}
+/* manager */
+.manager{background:var(--gray);padding:110px 0}
+.sek-head{max-width:780px;margin-bottom:56px}
+.sek-head p{color:var(--mut);font-size:19px;margin-top:18px}
+.funkcje{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.f{display:flex;gap:20px;padding:30px 0;border-top:1px solid #d3d6dc}
+.f .pas{margin-top:2px}
+.f h3{margin-bottom:8px}
+.f p{color:var(--mut);font-size:16px}
+/* kierowca */
+.kierowca{padding:120px 0}
+.kier{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.kier-foto{position:relative;aspect-ratio:4/4.6;clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
+.kier-foto img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.kier ul{list-style:none;margin:38px 0 0;padding:0}
+.kier li{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.kier li .pas{grid-row:span 2;margin-top:2px}
+.kier li b{font-size:19px;font-weight:800}
+.kier li span{color:var(--mut);font-size:16px}
+.kier .lead{color:var(--mut);font-size:19px;margin-top:18px}
+/* pomoc - ciemna sekcja */
+.pomoc{background:var(--dark);color:#fff;padding:110px 0 120px;overflow:hidden}
+.pomoc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px}
+.pomoc-head p{color:#c5c6cc;font-size:19px;margin-top:18px;max-width:700px}
+.strz{display:flex;gap:12px;flex:none}
+.strz button{width:56px;height:52px;border:0;background:#2a2a30;color:#fff;font-size:22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.strz button:hover{background:var(--red)}
+.tor-kart{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(24px,calc((100vw - var(--w))/2 + 24px));scroll-padding-left:max(24px,calc((100vw - var(--w))/2 + 24px));cursor:grab;user-select:none}
+.tor-kart::-webkit-scrollbar{display:none}
+.tor-kart.drag{cursor:grabbing;scroll-snap-type:none}
+.karta{flex:0 0 min(400px,82vw);scroll-snap-align:start;background:#1f1f25;padding:34px 32px 36px;border-top:4px solid var(--red)}
+.karta .pas{margin-bottom:24px}
+.karta h3{font-size:22px;margin-bottom:14px}
+.karta p{color:#c9cad0;font-size:16px}
+.karta .rozw{color:#fff;margin-top:14px}
+/* wsparcie */
+.wsparcie{background:var(--gray);padding:110px 0}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ws-k{background:#fff;padding:36px 34px 30px;position:relative;overflow:hidden}
+.ws-k::before{content:"";position:absolute;top:0;right:28px;width:16px;height:64px;border-radius:0 0 9px 9px;background:linear-gradient(110deg,var(--red2) 50%,var(--red) 50%);transform:skewX(-22deg)}
+.ws-k h3{font-size:24px;margin-bottom:20px;padding-right:40px}
+.ws-k ul{list-style:none;margin:0;padding:0}
+.ws-k li{padding:12px 0 12px 24px;border-top:1px solid var(--line);position:relative;font-size:16.5px}
+.ws-k li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+/* kontakt */
+.kontakt{padding:120px 0}
+.kon{display:grid;grid-template-columns:1fr 1.05fr;gap:72px}
+.kon .lead{color:var(--mut);font-size:19px;margin:18px 0 34px}
+.dane{display:grid;gap:22px;font-size:17px}
+.dane b{display:block;font-size:14px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.dane a{text-decoration:none;font-weight:800;font-size:20px}
+.dane a:hover{color:var(--red)}
+.mapa{margin-top:36px;aspect-ratio:16/9;background:var(--gray);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.form{background:var(--gray);padding:44px 40px}
+.form h3{font-size:26px;margin-bottom:24px}
+.pole{margin-bottom:16px}
+.pole label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.pole input,.pole textarea{width:100%;border:1px solid #c9ccd3;background:#fff;padding:14px 14px;font:inherit;font-size:16px;color:var(--ink);border-radius:0}
+.pole input:focus,.pole textarea:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.pole textarea{min-height:120px;resize:vertical}
+.dwa{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.zgoda{display:flex;gap:12px;font-size:14px;color:var(--mut);margin:6px 0 22px;align-items:flex-start}
+.zgoda input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.form .info{margin-top:14px;font-size:15px;color:var(--red2);font-weight:500}
+/* stopka */
+.ft{border-top:1px solid var(--line);padding:56px 0 30px;font-size:15px;color:var(--mut)}
+.ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+.ft img{width:160px;margin-bottom:16px}
+.ft h4{margin:0 0 12px;color:var(--ink);font-size:16px;font-weight:800}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ft a{text-decoration:none}
+.ft a:hover{color:var(--red)}
+.ft-dol{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.cookies{position:fixed;left:16px;bottom:16px;z-index:70;max-width:430px;background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.22);padding:14px 16px;display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.4}
+.cookies[hidden]{display:none}
+.cookies button{flex:none;background:var(--ink);color:#fff;border:0;padding:10px 16px;font:800 14px Figtree,sans-serif;cursor:pointer}
+.wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
+.wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
+.wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wylinka-badge svg{width:18px;height:18px;flex:none;overflow:visible}
+.wylinka-badge b{font-weight:600}
+.wylinka-badge .wy-old{opacity:.45;transform-origin:40px 30px;transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .32s ease-out}
+.wylinka-badge .wy-pod{opacity:0;transition:opacity .2s ease-out .08s}
+.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
+.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
+@media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+@media (max-width:1100px){
+ .nav{display:none}.burger{display:flex}
+ .tory{flex-direction:column;height:auto;margin:0;gap:14px}
+ .tor,.tor:first-child,.tor:last-child{margin:0;min-height:400px;padding:0 28px 34px;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+ .tor:last-child{clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
+ .tor{padding-bottom:58px}.tor:last-child{padding-bottom:34px}
+ .tor .pin{right:40px;top:70px;width:90px;height:90px}
+ .tor::before{background:linear-gradient(0deg,rgba(14,12,14,.94) 0%,rgba(14,12,14,.82) 45%,rgba(14,12,14,.2) 85%)}
+ .tor,.tor:first-child,.tor:last-child{min-height:440px}
+ .funkcje{grid-template-columns:1fr 1fr}
+ .kier,.kon{grid-template-columns:1fr;gap:48px}
+ .kier-foto{aspect-ratio:16/11}
+ .ws{grid-template-columns:1fr}
+ .ft-g{grid-template-columns:1fr 1fr}
+ .ft-g>div:first-child{grid-column:1/-1}
+ .hero-pasy{right:24px;gap:12px}.hero-pasy i{width:24px;height:90px}.hero-pasy i:nth-child(2){height:130px}.hero-pasy i:nth-child(3){height:70px}
+}
+@media (max-width:760px){
+ body{font-size:16px}
+ .wrap{padding:0 20px}
+ .hd .wrap{height:64px}
+ .logo{width:150px;height:29px}
+ .hero::after{background:linear-gradient(0deg,rgba(12,10,10,.9) 0%,rgba(12,10,10,.65) 45%,rgba(12,10,10,.25) 75%,rgba(12,10,10,.45) 100%)}
+ .hero-txt{padding:100px 20px 40px}
+ .hero h1{font-size:clamp(31px,8.6vw,40px)}
+ .hero h1 span{font-size:17px;margin-top:16px}
+ .hero-cta{margin-top:26px;gap:14px 22px}
+ .hero-cta .btn{flex:1 1 100%}
+ .hero-pasy{display:none}
+ .pasy,.manager,.kierowca,.pomoc,.wsparcie,.kontakt{padding:76px 0}
+ .pasy-head{grid-template-columns:1fr;margin-bottom:36px}
+ .pasy-head p,.sek-head p,.kier .lead,.pomoc-head p,.kon .lead{font-size:17px}
+ .tor,.tor:first-child,.tor:last-child{min-height:420px;padding-left:22px;padding-right:22px}
+ .funkcje{grid-template-columns:1fr}
+ .f{padding:24px 0}
+ .pomoc-head{flex-direction:column;align-items:flex-start}
+ .strz{display:none}
+ .karta{padding:28px 24px 30px}
+ .ws-k{padding:30px 24px 22px}
+ .form{padding:32px 22px}
+ .dwa{grid-template-columns:1fr}
+ .cookies{left:10px;right:10px;bottom:10px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Moventis Polska Sp. z o.o.","url":"https://moventis.pl/","logo":"https://moventis.pl/favicon.svg","email":"kontakt@moventis.pl","telephone":"+48222927089","taxID":"1133113525","address":{"@type":"PostalAddress","streetAddress":"ul. Świeradowska 47","postalCode":"02-662","addressLocality":"Warszawa","addressCountry":"PL"},"sameAs":["https://www.instagram.com/moventispl/","https://www.linkedin.com/company/moventis-polska/"]}</script>
+</head>
+<body>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Moventis, strona główna"><img class="lj" src="img/logo-jasne.png" alt="Moventis" width="829" height="160"><img class="lc" src="img/logo-ciemne.png" alt="" width="829" height="160"></a>
+  <nav class="nav" aria-label="Menu główne">
+   <a href="#manager">Dla managera floty</a>
+   <a href="#kierowca">Dla kierowcy</a>
+   <a href="#pomoc">Jak możemy pomóc</a>
+   <a href="#wsparcie">Wsparcie</a>
+   <a href="https://care.moventis.pl/">Zaloguj</a>
+   <a class="btn" href="#kontakt">Umów spotkanie</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+ </div>
+</header>
+<div class="mnav" id="mnav" aria-hidden="true">
+ <div class="top"><img src="img/logo-ciemne.png" alt="Moventis" width="829" height="160"><button class="mclose" id="mclose" type="button" aria-label="Zamknij menu">&times;</button></div>
+ <nav aria-label="Menu mobilne">
+  <a href="#manager"><span class="pas"></span>Dla managera floty</a>
+  <a href="#kierowca"><span class="pas dol"></span>Dla kierowcy</a>
+  <a href="#pomoc"><span class="pas"></span>Jak możemy pomóc</a>
+  <a href="#wsparcie"><span class="pas dol"></span>Wsparcie</a>
+  <a href="https://care.moventis.pl/"><span class="pas"></span>Zaloguj</a>
+ </nav>
+ <a class="btn" href="#kontakt">Umów spotkanie</a>
+ <a class="tel" href="tel:+48222927089">tel. 22 292 70 89</a>
+</div>
+
+<main id="top">
+<section class="hero">
+ <picture>
+  <source media="(orientation:portrait) and (max-width:900px)" srcset="img/hero-m-700.webp 700w, img/hero-m-1000.webp 1000w, img/hero-m-1320.webp 1320w" sizes="(max-aspect-ratio:1/2) 230vw, 140vw">
+  <img src="img/hero-1600.webp" srcset="img/hero-720.webp 720w, img/hero-1080.webp 1080w, img/hero-1600.webp 1600w, img/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1752" alt="Ciężarówka z naczepą na autostradzie o zachodzie słońca" fetchpriority="high" decoding="async">
+ </picture>
+ 
+ <div class="hero-txt">
+  <h1>Zarządzanie flotą pojazdów w&nbsp;jednym miejscu <span>Kompletna platforma i&nbsp;zespół: koszty, dokumenty, incydenty i&nbsp;kilometrówka w&nbsp;jednym systemie, a&nbsp;dla managera i&nbsp;kierowców jeden punkt kontaktu.</span></h1>
+  <div class="hero-cta">
+   <a class="btn" href="#kontakt">Umów spotkanie</a>
+   <a class="tel" href="tel:+48222927089">lub zadzwoń: <b>22 292 70 89</b></a>
+  </div>
+ </div>
+</section>
+
+<section class="pasy" id="platforma" aria-labelledby="h-pasy">
+ <div class="wrap">
+  <div class="pasy-head">
+   <h2 id="h-pasy">Trzy pasy jednej floty</h2>
+   <p>Manager, kierowca i&nbsp;zespół wsparcia pracują na tych samych danych. Każdy widzi to, czego potrzebuje, a&nbsp;żadna sprawa nie ginie między mailem, segregatorem i&nbsp;telefonem.</p>
+  </div>
+ </div>
+ <div class="tory">
+  <a class="tor" href="#manager">
+   <img src="img/flota-800.webp" srcset="img/flota-800.webp 800w, img/flota-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 40vw" width="1400" height="800" alt="Rząd ciężarówek na parkingu" loading="lazy" decoding="async">
+   <h3>Dla managera floty</h3>
+   <p>Koszty, serwisy, dokumenty, GPS i&nbsp;raporty w&nbsp;jednym systemie. Mniej przestojów i&nbsp;lepsze decyzje.</p>
+   <span class="dalej">Zobacz funkcje</span>
+  </a>
+  <a class="tor" href="#kierowca">
+   <img src="img/kierowca-800.webp" srcset="img/kierowca-800.webp 800w, img/kierowca-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 40vw" width="1400" height="933" alt="Kierowca za kierownicą samochodu służbowego" loading="lazy" decoding="async" style="object-position:35% 50%">
+   <h3>Dla kierowcy</h3>
+   <p>Incydenty, kilometrówka, dokumenty pojazdu i&nbsp;faktury zawsze pod ręką, na telefonie i&nbsp;komputerze.</p>
+   <span class="dalej">Zobacz funkcje</span>
+  </a>
+  <a class="tor czerwony" href="#pomoc">
+   <span class="pin" aria-hidden="true"></span>
+   <h3>Help desk</h3>
+   <p>Jeden punkt kontaktu dla kierowców i&nbsp;managerów: pojazdy, dokumenty, faktury i&nbsp;incydenty z&nbsp;pełną historią spraw.</p>
+   <span class="dalej">Jak możemy pomóc</span>
+  </a>
+ </div>
+</section>
+
+<section class="manager" id="manager" aria-labelledby="h-man">
+ <div class="wrap">
+  <div class="sek-head">
+   <h2 id="h-man">Dla managera floty</h2>
+   <p>Kompleksowe zarządzanie flotą w&nbsp;jednym systemie. Monitorowanie kosztów, planowanie serwisów, kontrola dokumentów, GPS i&nbsp;raporty pomagają ograniczać wydatki i&nbsp;minimalizować przestoje.</p>
+  </div>
+  <div class="funkcje">
+   <div class="f"><span class="pas"></span><div><h3>Pełna kontrola kosztów</h3><p>Wszystkie wydatki floty w&nbsp;jednym miejscu i&nbsp;cykliczne raporty automatyczne. Widać realne koszty i&nbsp;możliwe oszczędności.</p></div></div>
+   <div class="f"><span class="pas dol"></span><div><h3>Prewencja i&nbsp;serwis</h3><p>Planowanie serwisów i&nbsp;napraw z&nbsp;wyprzedzeniem: mniej awarii, krótsze przestoje, pojazdy w&nbsp;dobrym stanie.</p></div></div>
+   <div class="f"><span class="pas"></span><div><h3>Dokumenty</h3><p>Faktury i&nbsp;paragony wgrane zbiorczo albo wysłane mailem. System sam je odczytuje, kategoryzuje i&nbsp;przypisuje koszty.</p></div></div>
+   <div class="f"><span class="pas dol"></span><div><h3>Incydenty</h3><p>Kierowca robi zdjęcie, dodaje komentarz i&nbsp;zgłasza problem na miejscu. Manager dostaje powiadomienie ze wszystkimi szczegółami.</p></div></div>
+   <div class="f"><span class="pas"></span><div><h3>Status pojazdu</h3><p>Pełna widoczność stanu pojazdów: lepsze wykorzystanie floty i&nbsp;kontrola kosztów operacyjnych.</p></div></div>
+   <div class="f"><span class="pas dol"></span><div><h3>Monitoring GPS</h3><p>Lokalizacja pojazdów w&nbsp;czasie rzeczywistym, w&nbsp;ruchu czy na postoju, bez dzwonienia do kierowców.</p></div></div>
+   <div class="f"><span class="pas"></span><div><h3>Koniec polisy</h3><p>Moventis pilnuje terminów wznowienia polis i&nbsp;przypomina o&nbsp;nich z&nbsp;wyprzedzeniem.</p></div></div>
+   <div class="f"><span class="pas dol"></span><div><h3>Karty paliwowe</h3><p>Dane o&nbsp;tankowaniach, kosztach i&nbsp;zużyciu paliwa prosto z&nbsp;kart, zawsze aktualne i&nbsp;gotowe do analizy.</p></div></div>
+   <div class="f"><span class="pas"></span><div><h3>Kilometrówka do US</h3><p>Trasy, przebiegi i&nbsp;cele przejazdów rejestrowane na bieżąco, a&nbsp;raport do rozliczeń przygotowuje system.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="kierowca" id="kierowca" aria-labelledby="h-kier">
+ <div class="wrap kier">
+  <div class="kier-foto"><img src="img/kierowca-800.webp" srcset="img/kierowca-800.webp 800w, img/kierowca-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 600px" width="1400" height="933" alt="Dłonie kierowcy na kierownicy podczas jazdy" loading="lazy" decoding="async"></div>
+  <div>
+   <h2 id="h-kier">Dla kierowcy</h2>
+   <p class="lead">Proste narzędzia, które ułatwiają codzienną pracę. Wszystko, czego kierowca potrzebuje w&nbsp;trasie, ma w&nbsp;telefonie.</p>
+   <ul>
+    <li><span class="pas"></span><b>Przypisanie do pojazdu</b><span>Samodzielnie albo kodem QR, razem z&nbsp;listą kontrolną.</span></li>
+    <li><span class="pas dol"></span><b>Lista kontrolna</b><span>Cyfrowe formularze przeglądu do wypełnienia na dowolnym urządzeniu.</span></li>
+    <li><span class="pas"></span><b>Zgłaszanie incydentów</b><span>Szybkie zgłoszenie, żeby auto jak najszybciej wróciło na drogę.</span></li>
+    <li><span class="pas dol"></span><b>Schowek dokumentów pojazdu</b><span>Polisy, przeglądy, faktury i&nbsp;umowy leasingowe zawsze pod ręką.</span></li>
+    <li><span class="pas"></span><b>Rozliczanie faktur</b><span>Koszty dodane od razu, bez gubienia faktur i&nbsp;rozliczeń „na później”.</span></li>
+    <li><span class="pas dol"></span><b>Kilometrówka</b><span>Kompletna i&nbsp;aktualna, bez uzupełniania na koniec miesiąca.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="pomoc" id="pomoc" aria-labelledby="h-pom">
+ <div class="wrap pomoc-head">
+  <div>
+   <h2 id="h-pom">Jak możemy pomóc?</h2>
+   <p>Sześć pytań, które zadaje sobie prawie każda firma z&nbsp;flotą. Jeśli przy którymś odpowiedź brzmi „nie wiem”, Moventis ma na to rozwiązanie.</p>
+  </div>
+  <div class="strz"><button type="button" id="prev" aria-label="Poprzednie">&larr;</button><button type="button" id="next" aria-label="Następne">&rarr;</button></div>
+ </div>
+ <div class="tor-kart" id="track">
+  <article class="karta"><span class="pas"></span><h3>Czy masz pełną kontrolę nad kosztami floty?</h3><p>Koszty są rozproszone w&nbsp;fakturach, systemach i&nbsp;arkuszach, więc trudno zobaczyć pełny obraz.</p><p class="rozw">Moventis zbiera je w&nbsp;jednym miejscu i&nbsp;przypisuje do konkretnych pojazdów.</p></article>
+  <article class="karta"><span class="pas dol"></span><h3>Nie wiesz, do kogo dzwonić w&nbsp;danej sprawie?</h3><p>Różni dostawcy i&nbsp;wiele kontaktów: ubezpieczenie, serwis, finansowanie. Każda sprawa trwa dłużej, niż powinna.</p><p class="rozw">Dostajesz jeden centralny punkt kontaktu do wszystkich spraw flotowych.</p></article>
+  <article class="karta"><span class="pas"></span><h3>Szukasz dokumentów pojazdów?</h3><p>Umowy, polisy, faktury i&nbsp;dowody rejestracyjne leżą w&nbsp;mailach, segregatorach i&nbsp;różnych systemach.</p><p class="rozw">Wszystkie dokumenty są w&nbsp;jednym miejscu, przypisane do pojazdów.</p></article>
+  <article class="karta"><span class="pas dol"></span><h3>Czy wiesz, w&nbsp;jakim stanie są Twoje pojazdy?</h3><p>Bez aktualnych informacji trudno planować serwisy, a&nbsp;ryzyko awarii rośnie.</p><p class="rozw">Bieżący podgląd stanu pojazdów oraz przypomnienia i&nbsp;alerty serwisowe.</p></article>
+  <article class="karta"><span class="pas"></span><h3>Czy wiesz, kiedy wypadają przeglądy?</h3><p>Terminy przeglądów, badań i&nbsp;wymiany opon łatwo przeoczyć przy kilku czy kilkudziesięciu autach.</p><p class="rozw">Plan napraw i&nbsp;przeglądów z&nbsp;przypomnieniami dla managera i&nbsp;kierowcy.</p></article>
+  <article class="karta"><span class="pas dol"></span><h3>Do kogo kierowca dzwoni w&nbsp;sprawie faktury albo incydentu?</h3><p>Sprawy trafiają do różnych osób, a&nbsp;kierowcy nie wiedzą, gdzie zgłosić problem.</p><p class="rozw">Jeden portal i&nbsp;jeden punkt kontaktu, od faktur po incydenty.</p></article>
+ </div>
+</section>
+
+<section class="wsparcie" id="wsparcie" aria-labelledby="h-ws">
+ <div class="wrap">
+  <div class="sek-head">
+   <h2 id="h-ws">Wsparcie zespołu Moventis</h2>
+   <p>Za platformą stoją ludzie. Pilnujemy terminów, porównujemy oferty i&nbsp;pomagamy kierowcom, gdy coś dzieje się w&nbsp;trasie.</p>
+  </div>
+  <div class="ws">
+   <div class="ws-k"><h3>Wsparcie managera</h3><ul><li>Monitoring ubezpieczeń, przeglądów i&nbsp;badań</li><li>Alerty: kilometry i&nbsp;budżet wydatków</li><li>Porównanie ofert ubezpieczeniowych</li><li>Porównanie ofert wymiany lub dokupienia pojazdu</li><li>Wypożyczenia pojazdów</li><li>Miesięczny raport kosztów</li></ul></div>
+   <div class="ws-k"><h3>Wsparcie kierowcy</h3><ul><li>Przypomnienia o&nbsp;przeglądach</li><li>Przypomnienia o&nbsp;badaniach</li><li>Przypomnienia o&nbsp;wymianie opon</li><li>Monitorowanie stanu kilometrów</li><li>Monitorowanie list kontrolnych</li><li>Monitorowanie incydentów</li></ul></div>
+   <div class="ws-k"><h3>Help desk kierowcy</h3><ul><li>Assistance przy wypadku</li><li>Problemy z&nbsp;pojazdem</li><li>Pytania o&nbsp;faktury i&nbsp;dokumenty</li><li>Pełna historia zgłoszeń</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="h-kon">
+ <div class="wrap kon">
+  <div>
+   <h2 id="h-kon">Umów spotkanie</h2>
+   <p class="lead">Zapraszamy na konsultację: pokażemy możliwości platformy i&nbsp;porozmawiamy o&nbsp;tym, jak uporządkować sprawy Twojej floty.</p>
+   <div class="dane">
+    <div><b>Telefon</b><a href="tel:+48222927089">22 292 70 89</a></div>
+    <div><b>E-mail</b><a href="mailto:kontakt@moventis.pl">kontakt@moventis.pl</a></div>
+    <div><b>Adres</b>Moventis Polska Sp. z o.o.<br>ul. Świeradowska 47, 02-662 Warszawa</div>
+   </div>
+   <div class="mapa" id="mapa" data-q="Świeradowska 47, 02-662 Warszawa"></div>
+  </div>
+  <form class="form" id="form" novalidate>
+   <h3>Napisz do nas</h3>
+   <div class="dwa">
+    <div class="pole"><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" autocomplete="name"></div>
+    <div class="pole"><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization"></div>
+    <div class="pole"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+    <div class="pole"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+   </div>
+   <div class="pole"><label for="f-msg">Ile pojazdów liczy flota i&nbsp;w&nbsp;czym możemy pomóc?</label><textarea id="f-msg" name="wiadomosc"></textarea></div>
+   <label class="zgoda"><input type="checkbox" name="zgoda"><span>Wyrażam zgodę na przetwarzanie moich danych osobowych w&nbsp;celu udzielenia odpowiedzi mailowo lub telefonicznie. Zapoznałem/am się z&nbsp;Polityką prywatności.</span></label>
+   <button class="btn" type="submit">Wyślij wiadomość</button>
+   <p class="info" id="finfo" hidden>To podgląd strony, formularz zacznie działać w&nbsp;wersji docelowej.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-g">
+   <div><img src="img/logo-ciemne.png" alt="Moventis" width="829" height="160" loading="lazy"><p>Kompletna platforma i&nbsp;zespół do zarządzania flotą pojazdów.</p></div>
+   <div><h4>Platforma</h4><ul><li><a href="#manager">Dla managera floty</a></li><li><a href="#kierowca">Dla kierowcy</a></li><li><a href="#pomoc">Jak możemy pomóc</a></li><li><a href="#wsparcie">Wsparcie</a></li></ul></div>
+   <div><h4>Kontakt</h4><ul><li><a href="tel:+48222927089">22 292 70 89</a></li><li><a href="mailto:kontakt@moventis.pl">kontakt@moventis.pl</a></li><li><a href="https://www.instagram.com/moventispl/" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/moventis-polska/" rel="noopener">LinkedIn</a></li></ul></div>
+   <div><h4>Moventis Polska Sp.&nbsp;z&nbsp;o.o.</h4><ul><li>ul. Świeradowska 47</li><li>02-662 Warszawa</li><li>NIP 1133113525</li><li>KRS 0001065966</li></ul></div>
+  </div>
+  <div class="ft-dol"><span>&copy; 2026 Moventis Polska Sp. z o.o. &middot; <a href="#">Polityka prywatności</a> &middot; <a href="#">Polityka cookies</a></span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=moventis.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
+ </div>
+</footer>
+<div class="cookies" id="cookies" hidden><span>Używamy plików cookies, żeby strona działała poprawnie.</span><button type="button" id="cok">Rozumiem</button></div>
+<script>(function(){var c=document.getElementById('cookies');try{if(!localStorage.getItem('mvc'))c.hidden=false}catch(e){c.hidden=false}document.getElementById('cok').onclick=function(){c.hidden=true;try{localStorage.setItem('mvc','1')}catch(e){}}})();</script>
+<script src="main.js" defer></script>
+</body>
+</html>
